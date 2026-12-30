@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Мои привычки{% endblock %}
+{% block content %}
+<h1>Мои привычки</h1>
+
+<form method="post" action="{{ url_for('habits.add_habit') }}" class="add-form">
+    <input name="name" placeholder="Новая привычка (например, Читать 20 минут)" maxlength="100" required>
+    <button type="submit">Добавить</button>
+</form>
+
+{% if habits %}
+<ul class="habit-list">
+    {% for h in habits %}
+    <li class="habit-item {% if h['id'] in done_today %}done{% endif %}">
+        <form method="post" action="{{ url_for('habits.toggle_habit', habit_id=h['id']) }}" class="inline">
+            <button type="submit" class="toggle-btn">
+                {% if h['id'] in done_today %}✅{% else %}⬜{% endif %}
+            </button>
+        </form>
+
+        <span class="habit-name">{{ h['name'] }}</span>
+
+        <a href="{{ url_for('habits.habit_stats', habit_id=h['id']) }}" class="stats-link">график</a>
+
+        <form method="post" action="{{ url_for('habits.delete_habit', habit_id=h['id']) }}" class="inline"
+              onsubmit="return confirm('Удалить привычку «{{ h['name'] }}»?');">
+            <button type="submit" class="delete-btn">X</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Пока нет привычек. Добавьте первую!</p>
+{% endif %}
+{% endblock %}

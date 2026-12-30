@@ -1,0 +1,29 @@
+body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.flashes { color: #b00; }
+form { display: flex; flex-direction: column; gap: .5rem; max-width: 300px; }
+.add-form { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+.add-form input { flex: 1; padding: .4rem; }
+
+.habit-list { list-style: none; padding: 0; }
+.habit-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .6rem .8rem; border: 1px solid #ddd; border-radius: 6px;
+    margin-bottom: .5rem;
+}
+.habit-item.done { background: #e8f5e9; border-color: #a5d6a7; }
+.habit-name { flex: 1; }
+.inline { display: inline; }
+.toggle-btn, .delete-btn, .stats-link {
+    background: none; border: none; cursor: pointer; font-size: 1.1rem;
+    text-decoration: none;
+}
+.delete-btn { color: #b00; }
+
+.week { display: flex; gap: .5rem; margin: 1rem 0; }
+.day {
+    display: flex; flex-direction: column; align-items: center;
+    padding: .5rem .7rem; border: 1px solid #ddd; border-radius: 6px;
+}
+.day.done { background: #e8f5e9; border-color: #a5d6a7; }
+.date { font-size: .75rem; color: #666; }

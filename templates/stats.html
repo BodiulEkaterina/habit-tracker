@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Статистика — {{ habit['name'] }}{% endblock %}
+{% block content %}
+<h1>{{ habit['name'] }}</h1>
+<p>Выполнено за 7 дней: <strong>{{ completed }} / 7</strong></p>
+
+<div class="week">
+    {% for day in week %}
+    <div class="day {% if day.done %}done{% endif %}">
+        <span class="date">{{ day.date[5:] }}</span>
+        <span class="mark">{% if day.done %}✅{% else %}⬜{% endif %}</span>
+    </div>
+    {% endfor %}
+</div>
+
+<p><a href="{{ url_for('habits.index') }}">← Назад к привычкам</a></p>
+{% endblock %}
